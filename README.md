@@ -26,6 +26,7 @@ aren't included; get them from their distributors.
 |-----------------|-----------------------------------------------------------------|
 | `aenet_nnpot.f` | `NNpotgrad(ihcalc)`: loads the ANN potentials (first call), then returns energy and gradient of the current VENUS geometry |
 | `Makefile`      | builds VENUS + interface + aenet into one executable            |
+| `examples/CH3I` | test system: CH3I trajectory with ANN potentials and reference energies |
 
 ## Requirements
 
@@ -63,6 +64,20 @@ The executable is `bin/ven_nn.e`. aenet is linked statically, so
 | `EXE`       | `ven_nn.e`   | executable name                                 |
 
 `make clean` removes objects; `make distclean` also removes `bin/`.
+
+### Testing the build
+
+```bash
+cd examples/CH3I && ./run.sh
+```
+
+This runs a 2000-step CH3I trajectory in a few seconds and compares
+the energies with the reference run. It should end with
+`TEST PASSED`. See [examples/CH3I](examples/CH3I/README.md).
+
+A prebuilt Linux x86-64 executable is attached to the
+[releases](https://github.com/akashpg1996/venus-aenet/releases). Copy it
+into `examples/CH3I/`, or point `VENUS_EXE` at it.
 
 For a VENUS version other than the NN-enabled one, list your routines
 explicitly, for example:

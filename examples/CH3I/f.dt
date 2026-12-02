@@ -1,0 +1,33 @@
+CH3I unimolecular dynamics - specific normal mode excitation
+DIRECT DYNAMICS WITH NEURAL NETWORK POTENTIAL
+5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,            ! NATOMS,NST,NM,NB,NA,NLJ,NTAU,NEXP,NGHOST,NTET,NVRR,NVRT,NVTT,NANG,NAXT,NSN2,NRYD,NHFD,NLEPSA,NLEPSB,NDMBE,NRAX,NONB,NMO,NCRCO6
+'nn.in',1,                                                    ! neural-net config file, NN print flag (mflag)
+999,                                                          ! VZERO  (999 => VENUS sets so V(reactant)=0)
+2,0,0,                                                        ! NSELT=2 (init for reactant), NSURF=0, NCHKP=0
+12.0d0,1.00782503d0,1.00782503d0,1.00782503d0,126.90447d0,    ! atomic masses (C,H,H,H,I)
+3,1,0,                                                        ! INTEGRATOR=3 (velocity Verlet), lll=1, niter=0
+1,2000,10,10,                                              ! NT=trajectories, NS=integration cycles, NIP=print interval, NCROT
+0.001,                                                         ! TIME (integration step, fs/10 units)
+3,0,123456789,                                                ! NACTA=3 (FIXED NORMAL MODE QUANTUM NUMBERS), NACTB=0, ISEED
+0.001,2,                                                      ! HINC, NPTS  (displacement for FG-matrix normal-mode analysis)
+5,0,                                                          ! NATOMA=5 atoms in reactant A, NLINA=0 (nonlinear)
+ 0.000000   0.000000   0.000000
+ 1.032700   0.000000  -0.329600
+-0.516400   0.894400  -0.329600
+-0.516400  -0.894400  -0.329600
+ 0.000000   0.000000   2.140000
+4,0,0,0,0,0,0,0,0,                                            ! ANQA(1..9): mode 1 -> v=4, all others v=0
+0,                                                            ! NPHASA = 0  (no degenerate-pair phase locking)
+0,300.0,                                                      ! NROTA=0 (thermal J), TROTA=300 K
+0,10,0,0,                                                     ! MPLOT,NPLOT,NLM,MNTR  (mode-population print options)
+0,0,                                                          ! NATOMB=0, NLINB=0  (UNIMOLECULAR => no reactant B)
+0,                                                            ! NPATHS = 0  (no extra reaction channels; add fragmentation channels below if desired)
+0,0,              ! NFQP, NCOOR        (PRINFO print options follow)
+1,1,              ! NFR, NUMR          print 1 interatomic distance
+1,5,              !   C-I distance
+0,0,              ! NFB, NUMB
+0,0,              ! NFA, NUMA
+0,0,              ! NFTAU, NUMTAU
+0,0,              ! NFTET, NUMTET
+0,0,              ! NFDH, NUMDH
+0,0,              ! NFHT, NUMHT

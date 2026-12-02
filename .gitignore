@@ -5,3 +5,9 @@ bin/
 *.e
 *.swp
 *~
+
+# example run outputs
+examples/*/venus.out
+examples/*/energies.dat
+examples/*/fort.*
+examples/*/run_*.log
